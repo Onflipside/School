@@ -619,6 +619,15 @@
 .awoffer .awo-1,.awoffer .awo-2{display:block;}
 .awoffer .awo-1{color:var(--gold);font-style:italic;font-size:.8em;}
 .awoffer .awo-2{margin-top:3px;}
+
+.regc{display:flex;gap:10px;align-items:flex-start;text-align:left;font-family:'Lato',sans-serif;font-size:13.5px;line-height:1.45;color:var(--navy);margin:12px 0 14px;cursor:pointer;}
+.regc input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:#3FA34D;}
+.regthanks .regtxt{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-family:'Lato',sans-serif;font-size:15px;}
+.regthanks .regtxt b{color:var(--gold);}
+
+.iprsvp.regwrap{display:block!important;margin:0!important;padding:0!important;background:none!important;border:0!important;min-height:0!important;box-shadow:none!important;max-width:none!important;}
+.iprsvp.regwrap .scaleseg{margin:0!important;padding:0!important;}
+.iprsvp.regwrap .rsvp-pop{text-align:center;}
 </style></head>
 <body>
   <div class="wrap">
@@ -839,7 +848,7 @@
         <div class="awbx-t">Annuity Suitability</div>
         <div class="awbx-l">Self-Study Correspondence</div>
         <div class="awbx-l"><span class="awbx-and">( AND )</span> Live - NO EXAM Seminar CE</div>
-        <a class="awbx-btn" href="#enroll">Enroll Now</a>
+        <a class="awbx-btn" href="#register" onclick="return regOpen()">Enroll Now</a>
       </div>
       <div class="awbx">
         <div class="awbx-t">Understanding Life Settlement</div>
@@ -1489,11 +1498,41 @@ html.lang-es .ipcc .ipduo-h{font-size:21px;}
 @media(max-width:820px){.awdisc{max-width:none;}.ipfacts{grid-template-columns:repeat(2,minmax(0,1fr));}.awlogo{font-size:36px;}}
 </style>
 </section>
-<a class="ipstart" id="enroll" href="sms:+18508013100?&amp;body=ANNUITY">
+<a class="ipstart" id="enroll" href="#register" onclick="return regOpen()">
   <span class="ipst-h">Start Now</span>
   <span class="ipst-div"></span>
-  <span class="ipst-t">Text <span class="ipst-kw">ANNUITY</span> to <span class="ipst-num">850.801.3100</span></span>
+  <span class="ipst-t"><span class="ipst-kw">REGISTER</span></span>
 </a>
+<div class="iprsvp regwrap"><div class="scaleseg"><div class="rsvp-holder" id="regHolder">
+      <div class="rsvp-backdrop" onclick="regClose()"></div>
+      <div class="rsvp-pop rsvp-modal-card">
+        <button type="button" class="rsvp-close" aria-label="Close" onclick="regClose()">×</button>
+        <div class="rsvp-modal-head">Register</div>
+        <div class="rsvp-formlbl"><span class="rfl-w">START NOW</span><span class="rfl-p">|</span>4-Hour Annuity Suitability CE Course</div>
+        <form id="regForm" class="inv-form" onsubmit="return regSubmit(event,this)">
+          <input type="hidden" name="page" value="ANNUITY">
+          <input class="inv-field" name="name" type="text" placeholder="Name" aria-label="Name" autocomplete="name" required>
+          <input class="inv-field" name="phone" type="tel" placeholder="Phone" aria-label="Phone" autocomplete="tel" required>
+          <input class="inv-field" name="npn" type="text" inputmode="numeric" placeholder="National Producer Number" aria-label="National Producer Number" required>
+          <input class="inv-field" name="address" type="text" placeholder="Address" aria-label="Address" autocomplete="street-address" required>
+          <input class="inv-field" name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+          <label class="regc"><input type="checkbox" name="text_consent" required><span>Communication pertaining to my course(s) will be delivered via text. <b>I consent to receive text messages from The Insurance School.</b></span></label>
+          <button type="submit" class="inv-submit"><span class="sword">REGISTER</span><span class="spipe">|</span><span class="spill">Connect &amp; Succeed</span></button>
+          <div class="iptxtdisc">Message frequency varies, msg &amp; data rates may apply. Reply HELP for Personal Assistance. Reply STOP at any time to opt out. <a href="https://www.theinsuranceschool.com/terms.html" target="_blank" rel="noopener">Terms</a> &middot; <a href="https://www.theinsuranceschool.com/privacy.html" target="_blank" rel="noopener">Privacy Policy</a></div>
+        </form>
+        <div class="inv-thanks regthanks" style="display:none;"></div>
+      </div>
+    </div></div></div>
+<script>
+  function regOpen(){document.getElementById('regHolder').className='rsvp-holder open';return false;}
+  function regClose(){document.getElementById('regHolder').className='rsvp-holder';}
+  function regSubmit(e,f){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return false;}
+    var n=f.elements['name'].value.trim(),card=f.closest('.rsvp-modal-card');f.style.display='none';card.querySelector('.rsvp-formlbl').style.display='none';
+    var t=card.querySelector('.regthanks');t.style.display='block';t.textContent='';
+    var a=document.createElement('div');a.textContent='You\u2019re registered, '+n+'!';t.appendChild(a);
+    var l=document.createElement('a');l.className='regtxt';l.href='sms:+18508013100?&body=ANNUITY';l.innerHTML='Text <b>ANNUITY</b> to 850.801.3100';t.appendChild(l);return false;}
+</script>
+
 
 
 
